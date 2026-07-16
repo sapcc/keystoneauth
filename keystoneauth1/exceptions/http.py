@@ -47,6 +47,7 @@ __all__ = ('HttpError',
            'RequestedRangeNotSatisfiable',
            'ExpectationFailed',
            'UnprocessableEntity',
+           'TooManyRequests',
 
            'HttpServerError',
            'InternalServerError',
@@ -310,6 +311,17 @@ class UnprocessableEntity(HTTPClientError):
 
     http_status = 422
     message = "Unprocessable Entity"
+
+
+class TooManyRequests(HTTPClientError):
+    """HTTP 429 - Too Many Requests.
+
+    The user has sent too many requests in a given amount of time.
+    The response may include a Retry-After header indicating how long to wait.
+    """
+
+    http_status = 429
+    message = "Too Many Requests"
 
 
 class InternalServerError(HttpServerError):
